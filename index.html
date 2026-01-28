@@ -1,33 +1,3 @@
-# Proyecto: Natura com aliada de la ciutat
-
-A continuación tienes una **reconstrucción limpia y funcional**, lista para GitHub Pages, basada exactamente en el HTML que has compartido. No es una copia literal del framework original (React + Tailwind + Leaflet), sino una **versión equivalente en un solo archivo HTML** con CSS y JS estándar.
-
----
-
-## 📁 Estructura del repositorio
-
-```
-/ (root)
- └── index.html
-```
-
----
-
-## ✅ Qué incluye esta versión
-- Hero con imagen, degradados y tipografía similar
-- Sección “Sobre el barri” con cards
-- Bloque de métricas
-- Mapa interactivo con **Leaflet**
-- Marcadores por categoría (parcs, refugis, propostes)
-- Footer
-- Responsive
-- 100% compatible con **GitHub Pages**
-
----
-
-## 🧩 index.html (copia y pega tal cual)
-
-```html
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -110,11 +80,6 @@ A continuación tienes una **reconstrucción limpia y funcional**, lista para Gi
       border-radius: 1rem;
       padding: 2rem;
       box-shadow: 0 10px 25px rgba(0,0,0,.08);
-      transition: transform .3s, box-shadow .3s;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 35px rgba(0,0,0,.12);
     }
 
     /* STATS */
@@ -167,22 +132,22 @@ A continuación tienes una **reconstrucción limpia y funcional**, lista para Gi
 
       <div class="grid grid-3">
         <div class="card">
-          <h3>20+ Parcs i Jardins</h3>
-          <p>Una xarxa d'espais verds únics distribuïts pel districte.</p>
+          <h3>Parcs i jardins</h3>
+          <p>Xarxa d'espais verds urbans existents i parcs naturals propers.</p>
         </div>
         <div class="card">
-          <h3>Refugis Climàtics</h3>
-          <p>Espais públics climatitzats per protegir-se de la calor extrema.</p>
+          <h3>Refugis climàtics</h3>
+          <p>Equipaments públics que ofereixen confort tèrmic durant episodis de calor extrema.</p>
         </div>
         <div class="card">
-          <h3>Noves Propostes</h3>
-          <p>Projectes de renaturalització i corredors verds urbans.</p>
+          <h3>Noves propostes</h3>
+          <p>Espais amb potencial de renaturalització en zones amb dèficit de verd.</p>
         </div>
       </div>
 
       <div class="stats">
         <div class="stats-grid">
-          <div><strong>20.09</strong><br>km²</div>
+          <div><strong>20,09</strong><br>km²</div>
           <div><strong>149.000+</strong><br>habitants</div>
           <div><strong>35%</strong><br>zona verda</div>
           <div><strong>2.100</strong><br>ha Collserola</div>
@@ -206,16 +171,68 @@ A continuación tienes una **reconstrucción limpia y funcional**, lista para Gi
   </footer>
 
   <script>
-    const map = L.map('map').setView([41.400, 2.135], 13);
+    const map = L.map('map').setView([41.402, 2.13], 13);
 
     L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
       attribution: '© OpenStreetMap'
     }).addTo(map);
 
     const points = [
-      {lat:41.406, lng:2.132, color:'#22c55e', text:'Parc'},
-      {lat:41.398, lng:2.140, color:'#3b82f6', text:'Refugi climàtic'},
-      {lat:41.392, lng:2.128, color:'#ef4444', text:'Nova proposta'}
+      // Refugis climàtics (Ajuntament de Barcelona)
+      {
+        lat: 41.3978, lng: 2.1311, color: '#3b82f6',
+        title: 'Biblioteca Jaume Fuster',
+        desc: 'Refugi climàtic interior amb espais de lectura, aire condicionat i accés gratuït durant episodis de calor.'
+      },
+      {
+        lat: 41.4028, lng: 2.1175, color: '#3b82f6',
+        title: 'Centre Cívic Sarrià',
+        desc: 'Equipament municipal obert al veïnat que actua com a refugi climàtic amb zones de descans i ombra.'
+      },
+
+      // Parcs naturals i grans espais verds
+      {
+        lat: 41.4238, lng: 2.1333, color: '#16a34a',
+        title: 'Parc Natural de la Serra de Collserola',
+        desc: 'Gran pulmó verd metropolità que regula la temperatura urbana i acull una elevada biodiversitat.'
+      },
+      {
+        lat: 41.4343, lng: 2.1508, color: '#16a34a',
+        title: 'Parc del Laberint d’Horta',
+        desc: 'Parc històric amb jardins, arbres madurs i zones d’ombra que contribueixen al confort climàtic.'
+      },
+
+      // Propostes noves a Sarrià-Sant Gervasi
+      {
+        lat: 41.4013, lng: 2.1351, color: '#10b981',
+        title: 'Eix verd Rambla de Galvany',
+        desc: 'Zona amb trànsit i poc verd. La creació d’un parc lineal milloraria la qualitat de l’aire i el confort dels vianants.'
+      },
+      {
+        lat: 41.4067, lng: 2.1322, color: '#10b981',
+        title: 'Parc de barri Plaça Bonanova',
+        desc: 'Espai densament urbanitzat on un parc de proximitat ajudaria a reduir l’efecte illa de calor.'
+      },
+      {
+        lat: 41.4020, lng: 2.1148, color: '#10b981',
+        title: 'Oasi verd Plaça de Sarrià',
+        desc: 'Transformació de la plaça en un microparc amb arbres i vegetació per millorar el confort climàtic.'
+      },
+      {
+        lat: 41.3959, lng: 2.1229, color: '#10b981',
+        title: 'Zona verda Pedralbes',
+        desc: 'Àrea amb grans equipaments i poca ombra; la renaturalització aportaria biodiversitat i espais frescos.'
+      },
+      {
+        lat: 41.4150, lng: 2.1270, color: '#10b981',
+        title: 'Mirador verd Doctor Bové',
+        desc: 'Espai elevat amb potencial per crear una zona verda de descans i connexió amb Collserola.'
+      },
+      {
+        lat: 41.4263, lng: 2.1114, color: '#10b981',
+        title: 'Corredor verd Can Caralleu',
+        desc: 'Proposta de connexió ecològica entre zones urbanes i Collserola per afavorir la biodiversitat.'
+      }
     ];
 
     points.forEach(p => {
@@ -226,21 +243,10 @@ A continuación tienes una **reconstrucción limpia y funcional**, lista para Gi
         fillColor: p.color,
         fillOpacity: 1
       }).addTo(map);
-      marker.bindPopup(p.text);
+
+      marker.bindPopup(`<strong>${p.title}</strong><br>${p.desc}`);
     });
   </script>
 
 </body>
 </html>
-```
-
----
-
-## 🚀 Siguiente paso
-Si quieres, puedo:
-- Clavar aún más los colores y espaciados
-- Añadir filtros reales al mapa
-- Pasarlo a **React + Tailwind** como el original
-- Prepararte el repo exacto para entregar
-
-👉 Dime **qué parte quieres perfeccionar ahora**.
