@@ -1,0 +1,246 @@
+# Proyecto: Natura com aliada de la ciutat
+
+A continuación tienes una **reconstrucción limpia y funcional**, lista para GitHub Pages, basada exactamente en el HTML que has compartido. No es una copia literal del framework original (React + Tailwind + Leaflet), sino una **versión equivalente en un solo archivo HTML** con CSS y JS estándar.
+
+---
+
+## 📁 Estructura del repositorio
+
+```
+/ (root)
+ └── index.html
+```
+
+---
+
+## ✅ Qué incluye esta versión
+- Hero con imagen, degradados y tipografía similar
+- Sección “Sobre el barri” con cards
+- Bloque de métricas
+- Mapa interactivo con **Leaflet**
+- Marcadores por categoría (parcs, refugis, propostes)
+- Footer
+- Responsive
+- 100% compatible con **GitHub Pages**
+
+---
+
+## 🧩 index.html (copia y pega tal cual)
+
+```html
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natura com aliada de la ciutat</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to bottom, #ecfdf5, #ffffff, #eff6ff);
+      color: #1f2937;
+    }
+    h1, h2, h3 { margin: 0; }
+    section { padding: 6rem 1.5rem; }
+    .container { max-width: 1200px; margin: auto; }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #064e3b;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920') center/cover;
+      opacity: 0.2;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(6,78,59,.4), transparent, white);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 300;
+    }
+    .hero h1 span {
+      display: block;
+      font-weight: 600;
+      background: linear-gradient(to right, #10b981, #14b8a6);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      color: rgba(6,78,59,.7);
+      margin-top: 1.5rem;
+    }
+
+    /* CARDS */
+    .grid {
+      display: grid;
+      gap: 2rem;
+    }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+    .card {
+      background: rgba(255,255,255,.8);
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,.08);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px rgba(0,0,0,.12);
+    }
+
+    /* STATS */
+    .stats {
+      background: linear-gradient(to right, #059669, #0d9488);
+      color: white;
+      border-radius: 2rem;
+      padding: 3rem 2rem;
+      margin-top: 4rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+      text-align: center;
+      gap: 2rem;
+    }
+
+    /* MAP */
+    #map {
+      height: 600px;
+      border-radius: 1.5rem;
+      margin-top: 3rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,.15);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 1.5rem;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Natura com <span>aliada de la ciutat</span></h1>
+      <p>Descobreix els espais verds, refugis climàtics i les noves propostes de vegetació del nostre barri</p>
+    </div>
+  </section>
+
+  <!-- SOBRE EL BARRI -->
+  <section>
+    <div class="container">
+      <h2>Sarrià-Sant Gervasi</h2>
+      <p style="max-width:700px;margin:1rem auto 3rem;text-align:center;color:#6b7280;">Un dels districtes més verds de Barcelona, amb una rica tradició de connexió amb la natura</p>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>20+ Parcs i Jardins</h3>
+          <p>Una xarxa d'espais verds únics distribuïts pel districte.</p>
+        </div>
+        <div class="card">
+          <h3>Refugis Climàtics</h3>
+          <p>Espais públics climatitzats per protegir-se de la calor extrema.</p>
+        </div>
+        <div class="card">
+          <h3>Noves Propostes</h3>
+          <p>Projectes de renaturalització i corredors verds urbans.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stats-grid">
+          <div><strong>20.09</strong><br>km²</div>
+          <div><strong>149.000+</strong><br>habitants</div>
+          <div><strong>35%</strong><br>zona verda</div>
+          <div><strong>2.100</strong><br>ha Collserola</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPA -->
+  <section style="background:white">
+    <div class="container">
+      <h2>Explora el territori</h2>
+      <div id="map"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Natura com aliada</strong></p>
+    <p style="color:#6b7280">Sarrià-Sant Gervasi · Barcelona · 2026</p>
+  </footer>
+
+  <script>
+    const map = L.map('map').setView([41.400, 2.135], 13);
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    const points = [
+      {lat:41.406, lng:2.132, color:'#22c55e', text:'Parc'},
+      {lat:41.398, lng:2.140, color:'#3b82f6', text:'Refugi climàtic'},
+      {lat:41.392, lng:2.128, color:'#ef4444', text:'Nova proposta'}
+    ];
+
+    points.forEach(p => {
+      const marker = L.circleMarker([p.lat, p.lng], {
+        radius: 8,
+        color: 'white',
+        weight: 3,
+        fillColor: p.color,
+        fillOpacity: 1
+      }).addTo(map);
+      marker.bindPopup(p.text);
+    });
+  </script>
+
+</body>
+</html>
+```
+
+---
+
+## 🚀 Siguiente paso
+Si quieres, puedo:
+- Clavar aún más los colores y espaciados
+- Añadir filtros reales al mapa
+- Pasarlo a **React + Tailwind** como el original
+- Prepararte el repo exacto para entregar
+
+👉 Dime **qué parte quieres perfeccionar ahora**.
